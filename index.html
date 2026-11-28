@@ -42,6 +42,7 @@
     <a href="#about" data-fly="about" data-i18n="nav.about">About</a>
     <a href="#contact" data-fly="contact" data-i18n="nav.contact">Contact</a>
   </nav>
+  <button type="button" class="play" data-icon="" hidden><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
     <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
@@ -58,7 +59,6 @@
   <div class="hero">
     <h1 class="hero-name"><span>Yenni</span> <span>Felix</span><em class="sr">, REALTOR®</em></h1>
     <p class="hero-sub" data-i18n="tagline">REALTOR® · Smart Realty · English &amp; Español</p>
-    <p class="scroll-cue"><span data-i18n="scroll">Scroll to begin</span><i aria-hidden="true"></i></p>
   </div>
   <p class="act-title act-dream" aria-hidden="true"><span>Dream it.</span></p>
   <div class="sample" role="note"><b data-i18n="sample">Sample home</b><span data-i18n="sampleNote">Not a listing</span></div>
@@ -110,12 +110,15 @@
     <div class="rail-progress" aria-hidden="true"></div>
   </section>
 
-  <section id="about" class="about" aria-labelledby="about-line">
-    <figure>
-      <blockquote data-i18n="quote">“Your support and trust mean everything to me.”</blockquote>
-      <figcaption data-i18n="quoteBy">Yenni Felix</figcaption>
-    </figure>
-    <p class="about-line" id="about-line" data-i18n="aboutLine">Yenni Felix is a bilingual REALTOR® with Smart Realty in Silver Spring, Maryland.</p>
+  <section id="about" class="about" aria-labelledby="about-title">
+    <div class="about-lead">
+      <h2 id="about-title" data-i18n="about.title">About me</h2>
+      <p class="about-hello" data-i18n="about.hello">Hello! I’m Yenni Felix, your trusted bilingual real estate advisor.</p>
+    </div>
+    <div class="about-story">
+      <div class="about-body"></div>
+      <p class="about-close" data-i18n="about.close">Let’s turn your real estate dreams into reality!</p>
+    </div>
   </section>
 
   <section id="instagram" class="instagram" aria-labelledby="ig-title">
