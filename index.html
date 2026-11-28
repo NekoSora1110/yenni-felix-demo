@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yenni Felix, REALTOR® | Smart Realty</title>
+<meta name="description" content="Yenni Felix, bilingual REALTOR® with Smart Realty in Silver Spring, Maryland. Dream it. Build it. Live it.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Yenni Felix">
+<meta property="og:title" content="Yenni Felix, REALTOR®">
+<meta property="og:description" content="Dream it. Build it. Live it.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="icon" type="image/png" href="assets/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="assets/earth/day-2k.webp" as="image" crossorigin="anonymous">
+<link rel="preload" href="assets/earth/clouds-2k.webp" as="image" crossorigin="anonymous">
+<style>
+  html{background:#000;color:#f6f4f0}
+  body{margin:0}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="modulepreload" href="assets/app.js">
+</head>
+<body>
+<a class="skip" href="#contact" data-fly="contact" data-i18n="skip">Skip to contact</a>
+<div id="vh-probe" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#top" data-fly="top">Yenni Felix</a>
+  <nav class="desk-nav" aria-label="Sections">
+    <a href="#film" data-fly="tour" data-i18n="nav.tour">Tour</a>
+    <a href="#services" data-fly="services" data-i18n="nav.services">Services</a>
+    <a href="#about" data-fly="about" data-i18n="nav.about">About</a>
+    <a href="#contact" data-fly="contact" data-i18n="nav.contact">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+    <button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+  </div>
+  <a class="desk-call" href="tel:+12404066349"><span data-i18n="call">Call</span> 240-406-6349</a>
+</header>
+
+<div class="stage" aria-hidden="true">
+  <canvas id="gl"></canvas>
+</div>
+<div class="scrim" aria-hidden="true"></div>
+
+<div class="overlay">
+  <div class="hero">
+    <h1 class="hero-name"><span>Yenni</span> <span>Felix</span><em class="sr">, REALTOR®</em></h1>
+    <p class="hero-sub" data-i18n="tagline">REALTOR® · Smart Realty · English &amp; Español</p>
+    <p class="scroll-cue"><span data-i18n="scroll">Scroll to begin</span><i aria-hidden="true"></i></p>
+  </div>
+  <p class="act-title act-dream" aria-hidden="true"><span>Dream it.</span></p>
+  <div class="sample" role="note"><b data-i18n="sample">Sample home</b><span data-i18n="sampleNote">Not a listing</span></div>
+  <svg class="annot" aria-hidden="true"></svg>
+  <div class="annot-labels" aria-hidden="true"></div>
+  <div class="caption" aria-live="polite">
+    <p class="cap-mask"><span class="cap-name"></span></p>
+    <p class="cap-line"></p>
+  </div>
+  <div class="hud" aria-hidden="true">
+    <div class="hud-alt"><span class="lbl">Altitude</span><p><span class="num">0</span><span class="unit">mi</span></p></div>
+    <div class="hud-stage"><span class="stage-name">Dream it</span><span class="track"><b></b><i style="left:17.2%"></i><i style="left:38.4%"></i><i style="left:49.5%"></i></span></div>
+  </div>
+</div>
+<button type="button" class="plan-mini"></button>
+
+<div class="loader" role="status">
+  <p><span data-i18n="loading">Loading</span> <b>0%</b></p>
+  <span class="line"><i></i></span>
+</div>
+
+<main id="top">
+  <section id="film" aria-label="Dream it. Build it. Live it."></section>
+
+  <section id="finale" class="finale" aria-labelledby="finale-name">
+    <div class="finale-pin">
+      <div class="finale-shade" aria-hidden="true"></div>
+      <img class="yenni" src="assets/img/yenni.webp" alt="Yenni Felix, REALTOR®" width="586" height="957" decoding="async" loading="lazy">
+      <div class="finale-copy">
+        <h2 class="fname" id="finale-name"><span>Yenni</span> <span>Felix</span></h2>
+        <p class="frole" data-i18n="tagline">REALTOR® · Smart Realty · English &amp; Español</p>
+        <p class="fline"><span>Dream it.</span><span>Build it.</span><span>Live it.</span></p>
+        <div class="finale-cta">
+          <button type="button" class="btn" data-open="form" data-i18n="message">Message Yenni</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services" aria-labelledby="services-title">
+    <div class="sec-head">
+      <h2 id="services-title" data-i18n="servicesTitle">How I can help</h2>
+      <div class="rail-nav">
+        <button type="button" data-rail="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" data-rail="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="rail"></div>
+    <div class="rail-progress" aria-hidden="true"></div>
+  </section>
+
+  <section id="about" class="about" aria-labelledby="about-line">
+    <figure>
+      <blockquote data-i18n="quote">“Your support and trust mean everything to me.”</blockquote>
+      <figcaption data-i18n="quoteBy">Yenni Felix</figcaption>
+    </figure>
+    <p class="about-line" id="about-line" data-i18n="aboutLine">Yenni Felix is a bilingual REALTOR® with Smart Realty in Silver Spring, Maryland.</p>
+  </section>
+
+  <section id="instagram" class="instagram" aria-labelledby="ig-title">
+    <div class="ig-head">
+      <img src="assets/img/yenni-face.jpg" alt="" width="72" height="72" loading="lazy">
+      <div>
+        <p class="ig-label" id="ig-title" data-i18n="igTitle">On Instagram</p>
+        <p class="ig-handle">@yennifelix<wbr>realtor</p>
+      </div>
+      <a class="btn" href="https://www.instagram.com/yennifelixrealtor/" target="_blank" rel="noopener" data-i18n="igButton">Open Instagram</a>
+    </div>
+    <h3 class="cards-title" data-i18n="cardsTitle">From Yenni’s cards</h3>
+    <div class="ig-strip" tabindex="0"></div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-title">
+    <div class="contact-main">
+      <h2 id="contact-title" data-i18n="contactTitle">Let’s talk.</h2>
+      <p class="contact-sub" data-i18n="contactSub">Call, text or email. English or Spanish.</p>
+      <ul class="ways">
+        <li><a href="tel:+12404066349"><span data-i18n="call">Call</span><strong>240-406-6349</strong></a></li>
+        <li><a href="sms:+12404066349" data-sms=""><span data-i18n="textBtn">Text</span><strong>240-406-6349</strong></a></li>
+        <li><a href="mailto:yennifelix@gmail.com" data-mail><span data-i18n="email">Email</span><strong>yennifelix@gmail.com</strong></a></li>
+        <li><a href="https://www.instagram.com/yennifelixrealtor/" target="_blank" rel="noopener"><span>Instagram</span><strong>@yennifelixrealtor</strong></a></li>
+      </ul>
+      <div class="contact-actions">
+        <button type="button" class="btn primary" data-open="form" data-i18n="write">Write a message</button>
+        <a class="btn" href="assets/yenni-felix.vcf" download="Yenni-Felix.vcf" data-i18n="save">Save to contacts</a>
+      </div>
+      <p class="contact-links">
+        <a href="sms:+12404066349" data-sms="note" data-i18n="note">Worked with Yenni? Send her a note</a>
+        <button type="button" id="share"><span data-i18n="share">Share this page</span></button>
+        <button type="button" id="home-tip" hidden><span data-i18n="homeTip">Add to your Home Screen</span></button>
+      </p>
+    </div>
+    <address class="office">
+      <p class="office-name">Smart Realty</p>
+      <p>1700 Elton Road, Suite 201<br>Silver Spring, MD 20903</p>
+      <p><span data-i18n="officeLabel">Office</span> <a href="tel:+13014451395">301-445-1395</a></p>
+      <p><a href="https://maps.apple.com/?q=1700+Elton+Road+Suite+201+Silver+Spring+MD+20903" target="_blank" rel="noopener" data-i18n="directions">Directions</a></p>
+    </address>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-marks">
+      <svg class="eho" viewBox="0 0 64 56" role="img" aria-label="Equal Housing Opportunity">
+        <path d="M32 3 2 21v7h6v25h48V28h6v-7L32 3Zm17 43H15V24.600L32 14.4l17 10.2V46Z"/>
+        <path d="M21 28h22v5.6H21zM21 37.4h22V43H21z"/>
+      </svg>
+      <div>
+        <p class="foot-strong">Smart Realty</p>
+        <p><span>REALTOR®</span> · <span data-i18n="footerEHO">Equal Housing Opportunity</span></p>
+      </div>
+    </div>
+    <p><a href="tel:+13014451395" data-i18n="footerOffice">Office 301-445-1395</a> · 1700 Elton Road, Suite 201, Silver Spring, MD 20903</p>
+    <p class="foot-fine" data-i18n="footerSample">The home shown is a sample created for this preview. It is not a listing.</p>
+    <p class="foot-fine" data-i18n="footerCredit">Earth imagery: NASA. Furniture, materials and skies: Poly Haven.</p>
+    <p class="foot-fine">© 2026 Yenni Felix</p>
+  </footer>
+</main>
+
+<nav class="dock" aria-label="Contact and tour">
+  <a class="dock-call" href="tel:+12404066349"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 4.2c.5-.5 1.400-.6 2 0l2.2 2.9c.4.5.3 1.2-.1 1.6L8 10c1 2.4 3.600 5 6 6l1.3-1.300c.4-.4 1.100-.5 1.6-.1l2.9 2.2c.6.600.5 1.500 0 2l-1.6 1.6c-.800.800-2 1.100-3.100.800C9.2 19.5 4.500 14.8 2.8 8.900c-.3-1.100 0-2.300.8-3.100z"/></svg><span data-i18n="dock.call">Call</span></a>
+  <a class="dock-text" href="sms:+12404066349" data-sms=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c-5 0-9 3.400-9 7.700 0 2.300 1.200 4.400 3 5.800L5.200 20.800l4.3-2c.800.2 1.6.2 2.500.2 5 0 9-3.4 9-7.700s-4-7.800-9-7.800z"/></svg><span data-i18n="dock.text">Text</span></a>
+  <button type="button" id="dock-tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.500 7M5.500 9.600V20h13V9.600M10 20v-5.500h4V20"/></svg><span data-i18n="dock.tour">Tour</span></button>
+</nav>
+
+<noscript><div class="noscript"><h1>Yenni Felix, REALTOR®</h1><p>Smart Realty · <a href="tel:+12404066349">240-406-6349</a> · <a href="mailto:yennifelix@gmail.com">yennifelix@gmail.com</a></p></div></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# This repository is public. Only the finished website goes in it.
+# Everything is ignored unless it is listed below, so work files stay on this Mac.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/manifest.webmanifest
+!/assets/
+
+# Not used by the page.
+assets/img/yenni.png
+
+.DS_Store
