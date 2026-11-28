@@ -4,7 +4,7 @@ A demo of a new website for Yenni Felix, REALTOR® with Smart Realty.
 
 **This is a preview.** The wording is not final. The home shown is a sample made for this demo. It is not a listing.
 
-It plays by itself: a flight down to the lot, the house going up, a tour of the rooms, then Yenni, how she can help, her story and how to reach her. A tap pauses it, and swiping or scrolling takes over.
+A house film plays by itself behind the whole page: a flight down to the lot, the house going up, a tour of the rooms and the evening sky, then the same film in reverse, round and round. Nobody has to scroll to see it, and the page never moves on its own. Scrolling or the menu leads to Yenni, how she can help, her story and how to reach her, with the film still playing behind. On the film screen, a tap pauses or plays it.
 
 It is designed for phones first. On a computer, the house film plays in a column in the middle.
 
