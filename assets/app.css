@@ -265,6 +265,9 @@ html:not(.ready) .dock { transform: translateY(160%); }
 .foot-strong { font-weight: 600; color: var(--white); }
 .foot-marks p + p { margin-top: 2px; }
 .foot-fine { font-size: 12.5px; color: var(--faint); }
+.foot .foot-signin { margin-top: 18px; padding-top: 8px; border-top: 1px solid var(--hair); }
+.foot .foot-signin[hidden] { display: none; }
+.foot-signin a { display: inline-flex; align-items: center; min-height: 44px; font-size: 12.5px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--hair); text-underline-offset: 4px; }
 
 /* ---------------------------------------------------------------- sheets + form */
 .sheet-wrap { position: fixed; inset: 0; z-index: 30; }
