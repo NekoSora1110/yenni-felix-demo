@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-markup="3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -26,9 +26,46 @@
   html{background:#000;color:#f6f4f0}
   body{margin:0}
 </style>
+<script>
+/* Nobody is ever left on the loading screen. If starting up fails or stops moving (an old copy of the
+   site's files saved by the browser can do that), fetch a fresh copy once; if that fails as well, open
+   the page without the film. This lives in the page itself so it works even if the code doesn't. */
+(function () {
+  var root = document.documentElement, last = '', since = Date.now(), done = false;
+  function opened() { return root.classList.contains('ready'); }
+  function rescue(why) {
+    if (done || opened()) return;
+    done = true;
+    var again = true;
+    try { again = !!sessionStorage.getItem('yf-rescue'); sessionStorage.setItem('yf-rescue', '1'); } catch (e) { /* private mode */ }
+    if (!again) {
+      var url = new URL(location.href);
+      url.searchParams.set('fresh', Date.now().toString(36));
+      location.replace(url.href);
+      return;
+    }
+    root.classList.add('calm', 'basic', 'ready');
+    console.warn('Opened without the film:', why);
+  }
+  addEventListener('error', function (e) {
+    if (e.error || (e.target && e.target.tagName === 'SCRIPT')) setTimeout(function () { rescue(e.message || 'the code did not load'); }, 3000);
+  }, true);
+  addEventListener('unhandledrejection', function (e) { setTimeout(function () { rescue(String(e.reason)); }, 3000); });
+  var watch = setInterval(function () {
+    if (opened()) {
+      clearInterval(watch);
+      if (!root.classList.contains('basic')) try { sessionStorage.removeItem('yf-rescue'); } catch (e) { /* private mode */ }
+      return;
+    }
+    if (document.hidden) { since = Date.now(); return; }
+    var now = (document.querySelector('.loader b') || {}).textContent || '';
+    if (now !== last) { last = now; since = Date.now(); } else if (Date.now() - since > 25000) rescue('stopped at ' + now);
+  }, 1000);
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/app.css">
-<link rel="modulepreload" href="assets/app.js">
+<link rel="stylesheet" href="assets/app.css?v=7ece760ff3">
+<link rel="modulepreload" href="assets/app.js?v=22e6f256f0">
 </head>
 <body>
 <a class="skip" href="#contact" data-fly="contact" data-i18n="skip">Skip to contact</a>
@@ -187,6 +224,6 @@
 </nav>
 
 <noscript><div class="noscript"><h1>Yenni Felix, REALTOR®</h1><p>Smart Realty · <a href="tel:+12404066349">240-406-6349</a> · <a href="mailto:yennifelix@gmail.com">yennifelix@gmail.com</a></p></div></noscript>
-<script type="module" src="assets/app.js"></script>
+<script type="module" src="assets/app.js?v=22e6f256f0"></script>
 </body>
 </html>

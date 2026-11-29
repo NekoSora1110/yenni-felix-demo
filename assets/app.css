@@ -316,6 +316,9 @@ html.swapping main, html.swapping .overlay, html.swapping .dock span { opacity: 
 html.calm { scroll-behavior: auto; }
 html.calm .stage, html.calm .scrim, html.calm .overlay, html.calm .plan-mini, html.calm .loader { display: none; }
 html.calm .brand { opacity: 1; transform: none; }
+/* the page's last resort, when the film's code can't run at all: one photograph, then her sections */
+html.calm.basic #film { height: 100vh !important; height: 100svh !important; min-height: 560px; background: #000 url("film/stills/m-108.webp") center / cover no-repeat; }
+html.basic .play { display: none; }
 html.calm .top { background: rgba(0, 0, 0, 0.72); }
 html.calm #film { pointer-events: auto; height: auto !important; }
 html.calm .dock { transform: none; transition: none; }
