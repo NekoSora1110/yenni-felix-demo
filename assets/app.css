@@ -13,7 +13,7 @@
   --sheet: cubic-bezier(0.32, 0.72, 0, 1);
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
-  --dock-h: 66px;
+  --dock-h: 120px; /* two rows on a phone: About Me / Services / My Cards, then Call / Text / Tour */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -91,13 +91,22 @@ html.rewind .stage canvas { opacity: 0; }
 html.ready .loader { opacity: 0; visibility: hidden; }
 
 /* ---------------------------------------------------------------- dock */
-.dock { position: fixed; z-index: 7; left: 12px; right: 12px; bottom: calc(var(--safe-b) + 10px); max-width: 520px; margin: 0 auto; height: var(--dock-h); display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; padding: 6px; background: rgba(16, 16, 18, 0.95); border: 1px solid var(--hair); border-radius: 22px; transition: transform 0.65s var(--sheet); }
+.dock { position: fixed; z-index: 7; left: 12px; right: 12px; bottom: calc(var(--safe-b) + 10px); max-width: 520px; margin: 0 auto; height: var(--dock-h); display: grid; grid-template-rows: 48px 54px; row-gap: 6px; padding: 6px; background: rgba(16, 16, 18, 0.985); border: 1px solid var(--hair); border-radius: 22px; transition: transform 0.65s var(--sheet); }
 html:not(.ready) .dock { transform: translateY(160%); }
-.dock > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 16px; font: 600 12px/1 var(--text); letter-spacing: 0.05em; text-decoration: none; transition: transform 0.12s var(--out), background-color 0.15s ease; }
+.dock-sections, .dock-actions { position: relative; display: grid; gap: 6px; min-width: 0; }
+.dock-sections { grid-template-columns: repeat(3, 1fr); }
+.dock-actions { grid-template-columns: 1.3fr 1fr 1fr; }
+/* a hairline between the rows: places to go above, ways to reach her below */
+.dock-actions::before { content: ""; position: absolute; left: 10px; right: 10px; top: -4px; height: 1px; background: var(--hair); pointer-events: none; }
+.dock-sections > *, .dock-actions > * { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-width: 0; border-radius: 16px; font: 600 12px/1 var(--text); letter-spacing: 0.05em; text-decoration: none; white-space: nowrap; transition: transform 0.12s var(--out), background-color 0.15s ease, color 0.15s ease; }
 .dock svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.dock-sections > * { gap: 2px; font-size: 11.5px; color: var(--muted); }
+.dock-sections svg { width: 20px; height: 20px; }
+.dock-sections > [aria-current] { color: var(--copper-hi); }
 .dock-call { background: var(--copper); color: #fff; }
-.dock > *:active { transform: scale(0.95); background-color: rgba(255, 255, 255, 0.1); }
+.dock-sections > *:active, .dock-actions > *:active { transform: scale(0.95); background-color: rgba(255, 255, 255, 0.1); }
 .dock .dock-call:active { background-color: #98521f; }
+@media (max-width: 340px) { .dock-sections > * { font-size: 10.5px; letter-spacing: 0.02em; } }
 
 /* ---------------------------------------------------------------- buttons */
 .btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 1.5px solid rgba(246, 244, 240, 0.86); border-radius: 3px; font: 700 13px/1.15 var(--text); letter-spacing: 0.17em; text-transform: uppercase; text-align: center; text-decoration: none; transition: transform 0.12s var(--out), color 0.22s ease, border-color 0.22s ease; }
@@ -205,7 +214,7 @@ html:not(.ready) .dock { transform: translateY(160%); }
 .ig-label { font: 500 14px/1.2 var(--text); color: var(--muted); }
 .ig-handle { margin-top: 3px; font: 700 clamp(28px, 8.2vw, 54px)/1 var(--display); letter-spacing: 0.01em; overflow-wrap: anywhere; }
 .ig-head .btn { grid-column: 1 / -1; margin-top: 8px; }
-.cards-title { margin: 40px 20px 14px; font: 600 15px/1 var(--text); color: var(--muted); }
+.cards-title { margin: 40px 20px 14px; font: 600 15px/1 var(--text); color: var(--muted); scroll-margin-top: 92px; }
 .ig-strip { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 2px; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .ig-strip::-webkit-scrollbar { display: none; }
 .ig-strip figure { flex: 0 0 min(66vw, 300px); scroll-snap-align: center; }
@@ -318,7 +327,7 @@ html.calm .dock { transform: none; transition: none; }
 html.calm .finale { height: auto; pointer-events: auto; }
 html.calm .finale-pin { position: relative; height: 100svh; min-height: 640px; }
 html.calm :is(.yenni, .fname, .frole, .fline span, .finale-cta, .finale-shade) { opacity: 1 !important; visibility: visible !important; transform: none !important; }
-html.calm :is(.btn, .btn::before, .sheet, .sheet-back, .dock > *) { transition-duration: 0.01ms !important; }
+html.calm :is(.btn, .btn::before, .sheet, .sheet-back, .dock-sections > *, .dock-actions > *) { transition-duration: 0.01ms !important; }
 
 .noscript { position: relative; z-index: 50; min-height: 100vh; padding: 40px 22px; background: #000; }
 
@@ -406,7 +415,8 @@ html.calm :is(.btn, .btn::before, .sheet, .sheet-back, .dock > *) { transition-d
   .ig-head img { width: 96px; height: 96px; }
   .ig-head .btn { grid-column: auto; margin: 0; }
   .cards-title { max-width: 1200px; margin: 56px auto 18px; padding: 0; width: calc(100% - 80px); }
-  .ig-strip { max-width: 1280px; margin: 0 auto; padding: 0 40px; overflow: visible; display: grid; grid-template-columns: repeat(5, 1fr); align-items: start; gap: 14px; }
+  .ig-strip { max-width: 1280px; margin: 0 auto; padding: 0 40px; overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 14px; }
+  @media (min-width: 1180px) { .ig-strip { grid-template-columns: repeat(6, 1fr); } }
 
   .contact { display: grid; grid-template-columns: 1.5fr 1fr; gap: 7vw; align-items: end; padding: 140px max(40px, calc(50% - 600px)) 100px; }
   .contact h2 { font-size: min(9vw, 150px); }
@@ -442,4 +452,11 @@ html.calm :is(.btn, .btn::before, .sheet, .sheet-back, .dock > *) { transition-d
   .fline span { display: inline-block; margin-right: 0.34em; }
   .finale-cta { position: static; margin-top: 14px; }
   .finale-cta .btn { min-height: 40px; padding: 0 18px; }
+}
+
+/* a phone turned sideways has little height: all six buttons share one slim row */
+@media (max-width: 899px) and (max-height: 520px) and (orientation: landscape) {
+  :root { --dock-h: 66px; }
+  .dock { max-width: 640px; grid-template-rows: none; grid-template-columns: 1fr 1fr; column-gap: 12px; row-gap: 0; }
+  .dock-actions::before { top: 4px; bottom: 4px; left: -7px; right: auto; width: 1px; height: auto; }
 }
